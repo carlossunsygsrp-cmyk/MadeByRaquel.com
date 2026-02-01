@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Made by Raquel - Coffee & Bakeshop | Perth Amboy, NJ</title>
+    <meta name="description" content="Delicious Dominican Cakes, Cakes, Cupcakes, Cakepops & more. Made with love in Perth Amboy, NJ. Open 7am-8pm daily.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #ff6b9d;
+            --secondary-color: #c44569;
+            --accent-color: #ffa500;
+            --accent-2: #ff6b6b;
+            --accent-3: #a8e6cf;
+            --dark-color: #2c2c2c;
+            --light-color: #fff8f0;
+            --text-dark: #333;
+            --text-light: #666;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffeef7 0%, #fff0f5 50%, #ffeef7 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating decorations */
+        .floating-emoji {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.3;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: var(--gradient-2);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(245, 87, 108, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        
+        .logo:hover {
+            transform: scale(1.1) rotate(-2deg);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a:hover::before {
+            width: 80%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-1);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: movePattern 20s linear infinite;
+            opacity: 0.3;
+        }
+        
+        @keyframes movePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #fff, #ffeef7, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+            display: inline-block;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+        
+        .hero-content p {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--gradient-4);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(250, 112, 154, 0.5);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(250, 112, 154, 0.7);
+        }
+        
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            animation: titlePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .section-title::after {
+            content: '✨';
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: spin 3s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: translateY(-50%) rotate(0deg); }
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+        
+        /* About Section */
+        .about {
+            background: linear-gradient(135deg, #fff5f8 0%, #ffeef7 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about::before {
+            content: '🎂';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.05;
+            top: -50px;
+            right: -50px;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-text {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .about-text:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.25);
+        }
+        
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .about-highlights {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .about-highlights li {
+            padding: 0.8rem 0;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            transition: transform 0.3s, padding-left 0.3s;
+            border-left: 3px solid transparent;
+            padding-left: 1rem;
+        }
+        
+        .about-highlights li:hover {
+            transform: translateX(10px);
+            border-left-color: var(--primary-color);
+            padding-left: 1.5rem;
+        }
+        
+        .about-highlights li:before {
+            content: "🍰 ";
+            margin-right: 0.5rem;
+            font-size: 1.3rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-2);
+            opacity: 0.1;
+            transition: left 0.5s;
+        }
+        
+        .service-card:hover::before {
+            left: 0;
+        }
+        
+        .service-card:nth-child(1) { border-color: #ff6b9d; }
+        .service-card:nth-child(2) { border-color: #ffa500; }
+        .service-card:nth-child(3) { border-color: #a8e6cf; }
+        .service-card:nth-child(4) { border-color: #4facfe; }
+        .service-card:nth-child(5) { border-color: #f5576c; }
+        .service-card:nth-child(6) { border-color: #764ba2; }
+        
+        .service-card:hover {
+            transform: translateY(-15px) rotate(2deg) scale(1.05);
+            box-shadow: 0 20px 40px rgba(245, 87, 108, 0.3);
+            border-width: 4px;
+        }
+        
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.4s;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.3) rotate(15deg);
+            animation: wiggle 0.5s ease-in-out;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: scale(1.3) rotate(15deg); }
+            25% { transform: scale(1.3) rotate(20deg); }
+            75% { transform: scale(1.3) rotate(10deg); }
+        }
+        
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover h3 {
+            transform: scale(1.1);
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+        
+        .service-card:hover p {
+            color: var(--text-dark);
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            background: var(--gradient-3);
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery::before {
+            content: '📸';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid white;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            z-index: 10;
+            border-color: var(--accent-color);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.2);
+        }
+        
+        .gallery-upload {
+            background: var(--gradient-4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px dashed white;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-upload::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transform: scale(0);
+            transition: transform 0.4s;
+            border-radius: 50%;
+        }
+        
+        .gallery-upload:hover::before {
+            transform: scale(1.5);
+        }
+        
+        .gallery-upload:hover {
+            background: var(--gradient-2);
+            border-color: var(--accent-color);
+            transform: scale(1.05) rotate(-5deg);
+            box-shadow: 0 15px 40px rgba(250, 112, 154, 0.5);
+        }
+        
+        .gallery-upload-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .gallery-upload-content .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .gallery-upload-content p {
+            font-weight: 600;
+        }
+        
+        .upload-input {
+            display: none;
+        }
+        
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent;
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--gradient-2);
+            opacity: 0;
+            transition: opacity 0.4s;
+            border-radius: 50%;
+        }
+        
+        .contact-card:hover::before {
+            opacity: 0.1;
+        }
+        
+        .contact-card:nth-child(1) { border-color: #ff6b9d; }
+        .contact-card:nth-child(2) { border-color: #4facfe; }
+        .contact-card:nth-child(3) { border-color: #ffa500; }
+        
+        .contact-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(245, 87, 108, 0.3);
+            border-width: 4px;
+        }
+        
+        .contact-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.4s;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+        
+        .contact-card:hover .contact-icon {
+            transform: scale(1.3) rotate(360deg);
+        }
+        
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-card a {
+            color: var(--accent-2);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-card a:hover {
+            transform: scale(1.1);
+            text-shadow: 0 2px 4px rgba(255, 107, 107, 0.3);
+        }
+        
+        .hours-list {
+            list-style: none;
+            text-align: left;
+            margin-top: 1rem;
+        }
+        
+        .hours-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Reviews Section */
+        .reviews {
+            background: var(--gradient-4);
+            background-size: 200% 200%;
+            animation: gradientShift 12s ease infinite;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reviews::before {
+            content: '⭐';
+            position: absolute;
+            font-size: 25rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .rating {
+            font-size: 5rem;
+            background: linear-gradient(45deg, #ffa500, #ff6b6b, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin: 1rem 0;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .rating-source {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--gradient-1);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: movePattern 15s linear infinite;
+            opacity: 0.3;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .social-links {
+            margin: 1.5rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            margin: 0 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .social-links a:hover {
+            transform: scale(1.3) rotate(15deg) translateY(-5px);
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+        
+        /* Modal for image upload */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .modal-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            background: var(--accent-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        
+        .upload-area {
+            border: 4px dashed var(--primary-color);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: all 0.4s;
+            background: linear-gradient(135deg, #fff5f8, #ffeef7);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .upload-area::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--gradient-2);
+            opacity: 0;
+            transition: opacity 0.4s;
+            border-radius: 50%;
+        }
+        
+        .upload-area:hover {
+            background: var(--gradient-2);
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+        }
+        
+        .upload-area:hover::before {
+            opacity: 0.1;
+        }
+        
+        .upload-area.dragover {
+            background: var(--gradient-4);
+            border-color: var(--accent-color);
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(250, 112, 154, 0.5);
+        }
+        
+        .upload-area p {
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">Made by Raquel</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Made by Raquel</h1>
+            <p>Coffee & Bakeshop | Made with Love</p>
+            <a href="#contact" class="cta-button"><span>Visit Us Today 🎉</span></a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Welcome to Made by Raquel, your neighborhood dessert shop specializing in delicious Dominican cakes and sweet treats. We're passionate about creating beautiful, mouth-watering desserts that bring joy to every celebration.</p>
+                <p>Located in the heart of Perth Amboy, New Jersey, we've been serving our community with love and dedication, crafting each dessert with the finest ingredients and attention to detail.</p>
+                <ul class="about-highlights">
+                    <li>Delicious Dominican Cakes</li>
+                    <li>Custom Cakes for Every Occasion</li>
+                    <li>Fresh Cupcakes Daily</li>
+                    <li>Cakepops & More</li>
+                    <li>Premium Coffee Selection</li>
+                </ul>
+            </div>
+            <div class="about-text">
+                <p><strong>Our Mission:</strong> To create unforgettable moments through our delicious desserts, made with love and passion for baking.</p>
+                <p>Whether you're celebrating a birthday, wedding, baby shower, or just treating yourself, we have something special for everyone. Our bilingual team (English & Español) is here to help make your vision come to life.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎂</div>
+                <h3>Custom Cakes</h3>
+                <p>Beautifully designed cakes for birthdays, weddings, and special occasions</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧁</div>
+                <h3>Cupcakes</h3>
+                <p>Fresh, delicious cupcakes in a variety of flavors</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🍭</div>
+                <h3>Cakepops</h3>
+                <p>Fun and tasty cakepops perfect for parties</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">☕</div>
+                <h3>Coffee</h3>
+                <p>Premium coffee to complement your sweet treats</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎉</div>
+                <h3>Special Events</h3>
+                <p>Baby showers, graduations, and corporate events</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💝</div>
+                <h3>Dominican Cakes</h3>
+                <p>Authentic Dominican-style cakes made with traditional recipes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Our Gallery</h2>
+        <p style="text-align: center; color: white; margin-bottom: 2rem; font-size: 1.2rem; font-weight: 600; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); position: relative; z-index: 1;">
+            ✨ Click on any empty spot to upload your favorite photos of our creations! ✨
+        </p>
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Gallery items will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Address</h3>
+                <p>71 Smith St<br>Perth Amboy, NJ 08861</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3>Phone</h3>
+                <p>
+                    <a href="tel:7326617769">(732) 661-7769</a><br>
+                    <a href="tel:7327944532">(732) 794-4532</a>
+                </p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🕐</div>
+                <h3>Hours</h3>
+                <ul class="hours-list">
+                    <li><span>Monday</span> <span>7 AM - 8 PM</span></li>
+                    <li><span>Tuesday</span> <span>7 AM - 8 PM</span></li>
+                    <li><span>Wednesday</span> <span>7 AM - 8 PM</span></li>
+                    <li><span>Thursday</span> <span>7 AM - 8 PM</span></li>
+                    <li><span>Friday</span> <span>7 AM - 8 PM</span></li>
+                    <li><span>Saturday</span> <span>7 AM - 8 PM</span></li>
+                    <li><span>Sunday</span> <span>7 AM - 6 PM</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews">
+        <h2 class="section-title">Customer Reviews</h2>
+        <div class="rating">3.8/5</div>
+        <p class="rating-source">Facebook • 17 votes</p>
+        <p style="margin-top: 2rem; color: white; font-size: 1.2rem; font-weight: 500; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); position: relative; z-index: 1;">
+            💕 We love hearing from our customers! Share your experience with us. 💕
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 1rem;">Made by Raquel</h3>
+            <p>Coffee & Bakeshop | Made with Love</p>
+            <div class="social-links">
+                <a href="https://instagram.com/madebyraquel" target="_blank" aria-label="Instagram">📷</a>
+                <a href="https://facebook.com/madebyraquel" target="_blank" aria-label="Facebook">👥</a>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                © 2024 MadeByRaquel.com | All rights reserved
+            </p>
+        </div>
+    </footer>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <h3>Upload Photo</h3>
+            <div class="upload-area" id="upload-area">
+                <p>📷</p>
+                <p>Click or drag and drop your image here</p>
+                <input type="file" id="file-input" class="upload-input" accept="image/*">
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 1rem;">
+                Supported formats: JPG, PNG, GIF
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Add floating emojis
+        function createFloatingEmoji() {
+            const emojis = ['🎂', '🧁', '🍰', '🍪', '🍩', '☕', '💝', '✨', '🌟'];
+            const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+            const floating = document.createElement('div');
+            floating.className = 'floating-emoji';
+            floating.textContent = emoji;
+            floating.style.left = Math.random() * 100 + '%';
+            floating.style.top = Math.random() * 100 + '%';
+            floating.style.animationDelay = Math.random() * 6 + 's';
+            document.body.appendChild(floating);
+            
+            setTimeout(() => {
+                floating.remove();
+            }, 6000);
+        }
+        
+        // Create floating emojis periodically
+        setInterval(createFloatingEmoji, 3000);
+        
+        // Gallery functionality
+        const galleryGrid = document.getElementById('gallery-grid');
+        const uploadModal = document.getElementById('upload-modal');
+        const fileInput = document.getElementById('file-input');
+        const uploadArea = document.getElementById('upload-area');
+        let currentUploadSlot = null;
+
+        // Initialize gallery with empty slots
+        function initializeGallery() {
+            // Create 6 empty slots for photos
+            for (let i = 0; i < 6; i++) {
+                const slot = createUploadSlot();
+                galleryGrid.appendChild(slot);
+            }
+        }
+
+        function createUploadSlot() {
+            const item = document.createElement('div');
+            item.className = 'gallery-item gallery-upload';
+            item.innerHTML = `
+                <div class="gallery-upload-content">
+                    <div class="upload-icon">➕</div>
+                    <p>Click to upload</p>
+                </div>
+            `;
+            item.addEventListener('click', () => openUploadModal(item));
+            return item;
+        }
+
+        function openUploadModal(slot) {
+            currentUploadSlot = slot;
+            uploadModal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            uploadModal.style.display = 'none';
+            currentUploadSlot = null;
+        }
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            handleFileUpload(e.target.files[0]);
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                handleFileUpload(file);
+            }
+        });
+
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        function handleFileUpload(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                alert('Please select a valid image file.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                // Replace upload slot with image
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.alt = 'Gallery photo';
+                
+                currentUploadSlot.innerHTML = '';
+                currentUploadSlot.className = 'gallery-item';
+                currentUploadSlot.appendChild(img);
+                
+                // Make it clickable to replace
+                currentUploadSlot.addEventListener('click', () => {
+                    if (confirm('Replace this photo?')) {
+                        openUploadModal(currentUploadSlot);
+                    }
+                });
+
+                // Add a new upload slot if we have less than 12 items
+                if (galleryGrid.children.length < 12) {
+                    const newSlot = createUploadSlot();
+                    galleryGrid.appendChild(newSlot);
+                }
+
+                closeModal();
+                
+                // Save to localStorage
+                saveGalleryToStorage();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Save gallery to localStorage
+        function saveGalleryToStorage() {
+            const images = [];
+            galleryGrid.querySelectorAll('.gallery-item img').forEach(img => {
+                images.push(img.src);
+            });
+            localStorage.setItem('madebyraquel-gallery', JSON.stringify(images));
+        }
+
+        // Load gallery from localStorage
+        function loadGalleryFromStorage() {
+            const saved = localStorage.getItem('madebyraquel-gallery');
+            if (saved) {
+                const images = JSON.parse(saved);
+                galleryGrid.innerHTML = '';
+                images.forEach(src => {
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = 'Gallery photo';
+                    item.appendChild(img);
+                    item.addEventListener('click', () => {
+                        if (confirm('Replace this photo?')) {
+                            openUploadModal(item);
+                        }
+                    });
+                    galleryGrid.appendChild(item);
+                });
+                // Add upload slots
+                for (let i = 0; i < 6 - images.length; i++) {
+                    const slot = createUploadSlot();
+                    galleryGrid.appendChild(slot);
+                }
+            } else {
+                initializeGallery();
+            }
+        }
+
+        // Close modal when clicking outside
+        uploadModal.addEventListener('click', (e) => {
+            if (e.target === uploadModal) {
+                closeModal();
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadGalleryFromStorage();
+        });
+    </script>
+</body>
+</html>
